@@ -1,0 +1,151 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-20T20:35:00+07:00",
+  "title": "Design System: Ilman’s Digital World",
+  "extensions": {
+    "colorMeta": {
+      "primary": {
+        "role": "primary",
+        "displayName": "Island Canopy",
+        "canonical": "#2f655b",
+        "tonalRamp": ["#14211e", "#1b332d", "#23473e", "#2f655b", "#5c9280", "#8ebba4", "#c3dfcd", "#f8f5e9"]
+      },
+      "coral": {
+        "role": "accent",
+        "displayName": "Coral Marker",
+        "canonical": "#e88668",
+        "tonalRamp": ["#3b211c", "#63372d", "#a45542", "#c96f54", "#e88668", "#f0ac90", "#f7cebd", "#fff0e7"]
+      },
+      "mint": {
+        "role": "accent",
+        "displayName": "Lagoon Accent",
+        "canonical": "#65c9b4",
+        "tonalRamp": ["#17302b", "#24554b", "#347d6c", "#45a68d", "#65c9b4", "#91d9c6", "#c0eadb", "#f0faf3"]
+      },
+      "neutral-bg": {
+        "role": "background",
+        "displayName": "Sea Sky",
+        "canonical": "#b7e6dd",
+        "tonalRamp": ["#1d3836", "#315c58", "#4c817a", "#79b1a7", "#b7e6dd", "#c8eee4", "#ddf4e9", "#f6fcf1"]
+      },
+      "surface": {
+        "role": "surface",
+        "displayName": "Field Paper",
+        "canonical": "#f8f5e9",
+        "tonalRamp": ["#302c20", "#514b38", "#786f55", "#a59b7b", "#cfc7a8", "#e3dcc3", "#efe9d6", "#f8f5e9"]
+      },
+      "surface-deep": {
+        "role": "surface",
+        "displayName": "Aged Paper",
+        "canonical": "#efe9d6",
+        "tonalRamp": ["#302c20", "#514b38", "#786f55", "#a59b7b", "#cfc7a8", "#e3dcc3", "#efe9d6", "#f8f5e9"]
+      },
+      "ink": {
+        "role": "text",
+        "displayName": "Forest Ink",
+        "canonical": "#204942",
+        "tonalRamp": ["#14211e", "#1b332d", "#23473e", "#2f655b", "#5c9280", "#8ebba4", "#c3dfcd", "#f8f5e9"]
+      },
+      "ink-soft": {
+        "role": "text-secondary",
+        "displayName": "Leaf Ink",
+        "canonical": "#54766e",
+        "tonalRamp": ["#21332e", "#354d45", "#49675c", "#54766e", "#76978a", "#a1b9a7", "#cad9c7", "#f8f5e9"]
+      }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Bricolage Grotesque", "purpose": "Place names and short expressive headings." },
+      "body": { "displayName": "DM Sans", "purpose": "Readable interface and information copy." },
+      "label": { "displayName": "DM Sans", "purpose": "Compact navigation and world labels." }
+    },
+    "shadows": [
+      { "name": "panel-raised", "value": "0 18px 50px rgba(28, 73, 64, 0.18), 0 3px 10px rgba(28, 73, 64, 0.1)", "purpose": "Information panels and focused navigation surfaces." },
+      { "name": "control-float", "value": "0 6px 18px rgba(30, 75, 64, 0.09)", "purpose": "Compact top-bar controls." }
+    ],
+    "motion": [
+      { "name": "panel-enter", "value": "cubic-bezier(0.19, 1, 0.22, 1), 350ms", "purpose": "Information panel entrance and exit." },
+      { "name": "hover-lift", "value": "ease, 200ms", "purpose": "Small control and label response." },
+      { "name": "reduced-motion", "value": "prefers-reduced-motion: reduce", "purpose": "Shorten interface motion for reduced-motion preference." }
+    ],
+    "breakpoints": [
+      { "name": "mobile", "value": "760px", "purpose": "Swap keyboard guide for touch controls and bottom information panel." },
+      { "name": "compact-mobile", "value": "390px", "purpose": "Trim top-bar gaps and secondary footer copy." },
+      { "name": "world-zoom-mobile", "value": "620px", "purpose": "Use the wider-framed island camera zoom and larger world labels." }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Explore Action",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Touch action for opening a nearby portfolio location.",
+      "html": "<button class=\"ds-explore\" type=\"button\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 21s7-6 7-12a7 7 0 1 0-14 0c0 6 7 12 7 12Z\"/><circle cx=\"12\" cy=\"9\" r=\"2\"/></svg><span>Explore</span></button>",
+      "css": ".ds-explore { display:inline-flex; align-items:center; gap:8px; min-height:46px; padding:0 13px; border:1px solid rgba(39,82,68,.15); border-radius:12px; background:#2f655b; color:#f8f5e9; font:700 11px 'DM Sans',sans-serif; } .ds-explore svg { width:17px; fill:none; stroke:currentColor; stroke-width:1.8; } .ds-explore:hover { transform:translateY(-2px); } .ds-explore:focus-visible { outline:3px solid #e88668; outline-offset:3px; } .ds-explore:disabled { background:#f8f5e9; color:#54766e; }"
+    },
+    {
+      "name": "Floating World Label",
+      "kind": "chip",
+      "refersTo": "world-label",
+      "description": "Clickable station label floating above each procedural building.",
+      "html": "<button class=\"ds-world-label\"><i></i><span>About</span></button>",
+      "css": ".ds-world-label { display:inline-flex; align-items:center; gap:7px; padding:6px 10px; border:1px solid rgba(45,92,78,.15); border-radius:99px; background:#f8f5e9; color:#2f655b; font:800 10px 'DM Sans',sans-serif; box-shadow:0 4px 13px rgba(42,79,65,.13); } .ds-world-label i { width:7px; height:7px; border-radius:50%; background:#e88668; } .ds-world-label:hover { transform:translateY(-2px) scale(1.04); } .ds-world-label:focus-visible { outline:3px solid #e88668; outline-offset:3px; }"
+    },
+    {
+      "name": "World Navigation",
+      "kind": "nav",
+      "refersTo": "world-navigation",
+      "description": "Direct menu for visiting each of the seven portfolio stations.",
+      "html": "<nav class=\"ds-world-nav\" aria-label=\"World destinations\"><button class=\"ds-world-nav-item\"><span>01</span><strong>Home Island</strong><b>↘</b></button></nav>",
+      "css": ".ds-world-nav { width:290px; padding:11px; border:1px solid rgba(56,96,83,.15); border-radius:18px; background:#f8f5e9; box-shadow:0 18px 50px rgba(28,73,64,.18),0 3px 10px rgba(28,73,64,.1); } .ds-world-nav-item { width:100%; min-height:39px; display:grid; grid-template-columns:24px 1fr 18px; align-items:center; gap:8px; padding:0 8px; border:0; border-radius:10px; background:transparent; color:#204942; text-align:left; } .ds-world-nav-item:hover { background:#efe9d6; } .ds-world-nav-item:focus-visible { outline:3px solid #e88668; outline-offset:2px; } .ds-world-nav-item span,.ds-world-nav-item b { color:#78958d; font-size:9px; }"
+    },
+    {
+      "name": "Information Panel",
+      "kind": "card",
+      "refersTo": "information-panel",
+      "description": "Contextual details for each selected location, with an explicit close action.",
+      "html": "<section class=\"ds-info-panel\"><header><span>ABOUT HOUSE</span><button type=\"button\" aria-label=\"Close\">×</button></header><h2>About House</h2><p>The person behind the pixels.</p></section>",
+      "css": ".ds-info-panel { width:min(425px,calc(100vw - 36px)); padding:24px; border:1px solid rgba(57,92,78,.19); border-radius:21px; background:rgba(248,245,233,.97); color:#204942; box-shadow:0 18px 50px rgba(28,73,64,.18),0 3px 10px rgba(28,73,64,.1); } .ds-info-panel header { display:flex; justify-content:space-between; align-items:center; color:#82988b; font:800 8px 'DM Sans',sans-serif; letter-spacing:.15em; } .ds-info-panel h2 { margin:8px 0; font:700 25px/1.08 'Bricolage Grotesque',sans-serif; } .ds-info-panel p { color:#54766e; font:450 12px/1.7 'DM Sans',sans-serif; } .ds-info-panel button:focus-visible { outline:3px solid #e88668; outline-offset:3px; }"
+    },
+    {
+      "name": "Project Showcase Row",
+      "kind": "custom",
+      "refersTo": "project-row",
+      "description": "Interactive sample project entry that reveals its editable detail view.",
+      "html": "<button class=\"ds-project-row\"><span>01</span><strong>Project title — add your work</strong><b>↗</b></button>",
+      "css": ".ds-project-row { width:100%; min-height:64px; display:grid; grid-template-columns:31px 1fr 20px; align-items:center; gap:10px; padding:8px 10px; border:1px solid rgba(64,99,82,.14); border-radius:12px; background:#fffdf4; color:#315b50; text-align:left; } .ds-project-row:hover { transform:translateX(3px); border-color:rgba(73,127,98,.35); } .ds-project-row span,.ds-project-row b { color:#8c9d8c; font-size:9px; } .ds-project-row:focus-visible { outline:3px solid #e88668; outline-offset:3px; }"
+    },
+    {
+      "name": "Touch Joystick",
+      "kind": "custom",
+      "refersTo": "mobile-controls",
+      "description": "Pointer-captured touch input for moving the explorer on small screens.",
+      "html": "<div class=\"ds-joystick\" role=\"application\" aria-label=\"Movement joystick\"><span class=\"ds-joystick-knob\"></span><small>MOVE</small></div>",
+      "css": ".ds-joystick { position:relative; width:112px; height:112px; display:grid; place-items:center; border:1px solid rgba(51,94,77,.12); border-radius:50%; background:rgba(248,245,233,.6); touch-action:none; user-select:none; } .ds-joystick::before { content:''; position:absolute; width:76px; height:76px; border:1px solid rgba(51,94,77,.2); border-radius:50%; } .ds-joystick-knob { z-index:1; width:42px; height:42px; border:1px solid rgba(54,98,78,.24); border-radius:50%; background:#f7f2df; box-shadow:0 4px 12px rgba(34,74,59,.19); } .ds-joystick small { position:absolute; bottom:12px; color:#718a78; font:850 7px 'DM Sans',sans-serif; letter-spacing:.15em; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Pocket Field Guide",
+    "overview": "A personal portfolio becomes a place to wander: a compact, sunlit archipelago with clear paths, distinctive stops, and one tiny explorer. The scene takes its material cues from carved wood, pale stone, faceted foliage, and shallow turquoise water. Its low-poly geometry keeps the world warm and readable without borrowing recognizable game characters or landmarks.\n\nThe interface behaves like an illustrated field guide laid over the playable world. Cream-paper panels, small map-like labels, and compact utility controls stay legible without competing with the island. The world is the main artifact; navigation and panels are direct ways into the same information, never a gate.",
+    "keyCharacteristics": [
+      "Faceted, hand-built island forms with soft sunlight and grounded shadows.",
+      "Teal water, layered grass, warm earth, pale stone, and restrained coral/cobalt markers.",
+      "Field-guide UI: paper surfaces, compact labels, tactile controls, clear information panels.",
+      "Bricolage Grotesque display voice with DM Sans utility copy."
+    ],
+    "rules": [
+      { "name": "The World-First Rule", "body": "Keep large natural regions in the 3D scene; use coral and saturated landmark hues as navigational punctuation rather than spraying accents through the UI.", "section": "colors" }
+    ],
+    "dos": [
+      "Do keep missing projects, skills, achievements, and contact values visibly editable until verified.",
+      "Do use the map menu as a direct route to every stop, even when WebGL is unavailable.",
+      "Do retain the mint/grass/paper material relationships and authored, procedural scene geometry.",
+      "Do preserve keyboard, pointer, touch, Escape, and reduced-motion support."
+    ],
+    "donts": [
+      "Don't publish placeholder project or certificate copy as a real achievement.",
+      "Don't make the player walk the only route to profile information.",
+      "Don't add decorative blur or neon glow in place of meaningful depth.",
+      "Don't add new highly saturated accents without a specific landmark or action role."
+    ]
+  }
+}
