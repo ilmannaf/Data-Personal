@@ -1,4 +1,4 @@
-import { obstacles, WALK_RADIUS } from './layout'
+import { constrainToWalkable, obstacles } from './layout'
 import { stations, type Station, type StationId } from './stations'
 
 export type XZ = { x: number; z: number }
@@ -13,7 +13,7 @@ export type PlayerState = {
   moving: boolean
 }
 
-export const PLAYER_SPEED = 4.3
+export const PLAYER_SPEED = 7
 export const PLAYER_RADIUS = 0.36
 
 export { stations }
@@ -45,13 +45,6 @@ export function cameraRelativeDirection(input: MovementInput, cameraForward: XZ)
   }
 }
 
-function clampToWalkArea(position: XZ): XZ {
-  const distance = Math.hypot(position.x, position.z)
-  if (distance <= WALK_RADIUS) return position
-  const ratio = WALK_RADIUS / distance
-  return { x: position.x * ratio, z: position.z * ratio }
-}
-
 export function movePlayer(position: XZ, direction: MoveVector, deltaSeconds: number): XZ {
   const length = Math.hypot(direction.x, direction.z)
   if (!length || deltaSeconds <= 0) return position
@@ -59,7 +52,7 @@ export function movePlayer(position: XZ, direction: MoveVector, deltaSeconds: nu
   const step = Math.min(deltaSeconds, 0.1) * PLAYER_SPEED
   const dx = (direction.x / length) * step
   const dz = (direction.z / length) * step
-  let next = clampToWalkArea({ x: position.x + dx, z: position.z + dz })
+  let next = constrainToWalkable({ x: position.x + dx, z: position.z + dz })
 
   for (const obstacle of obstacles) {
     const minimumDistance = obstacle.radius + PLAYER_RADIUS
@@ -67,8 +60,8 @@ export function movePlayer(position: XZ, direction: MoveVector, deltaSeconds: nu
     let nextDistance = Math.hypot(next.x - obstacle.x, next.z - obstacle.z)
     if (nextDistance >= minimumDistance || nextDistance >= previousDistance) continue
 
-    const horizontal = clampToWalkArea({ x: position.x + dx, z: position.z })
-    const vertical = clampToWalkArea({ x: position.x, z: position.z + dz })
+    const horizontal = constrainToWalkable({ x: position.x + dx, z: position.z })
+    const vertical = constrainToWalkable({ x: position.x, z: position.z + dz })
     const horizontalDistance = Math.hypot(horizontal.x - obstacle.x, horizontal.z - obstacle.z)
     const verticalDistance = Math.hypot(vertical.x - obstacle.x, vertical.z - obstacle.z)
 

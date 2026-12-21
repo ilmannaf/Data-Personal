@@ -2,7 +2,7 @@ import { useFrame } from '@react-three/fiber'
 import { useMemo, useRef, type RefObject } from 'react'
 import * as THREE from 'three'
 import { islandAudio } from '../../audio/ambient'
-import { GROUND_Y, SPAWN } from '../../game/layout'
+import { GROUND_Y, SPAWN, surfaceHeightAt } from '../../game/layout'
 import {
   cameraRelativeDirection,
   findNearbyStation,
@@ -120,7 +120,7 @@ export default function Player({ inputRef, playerStateRef, paused, onNearbyChang
           )
           yawRef.current += difference * (1 - Math.exp(-delta * 11))
           stepDistanceRef.current += movedDistance
-          if (stepDistanceRef.current >= 0.82) {
+          if (stepDistanceRef.current >= 1.35) {
             stepDistanceRef.current = 0
             islandAudio.footstep()
           }
@@ -134,7 +134,7 @@ export default function Player({ inputRef, playerStateRef, paused, onNearbyChang
     const cycle = cycleRef.current
 
     if (groupRef.current) {
-      groupRef.current.position.set(position.x, GROUND_Y, position.z)
+      groupRef.current.position.set(position.x, surfaceHeightAt(position.x, position.z), position.z)
       groupRef.current.rotation.y = yawRef.current
     }
     if (bodyRef.current) {

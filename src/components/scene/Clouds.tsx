@@ -13,9 +13,9 @@ type CloudSpec = {
 
 const CLOUDS: CloudSpec[] = [
   {
-    x: -20,
-    y: 8.4,
-    z: 7.9,
+    x: -46,
+    y: 11.5,
+    z: 14,
     speed: 0.28,
     phase: 0.2,
     blobs: [
@@ -27,9 +27,9 @@ const CLOUDS: CloudSpec[] = [
     ],
   },
   {
-    x: 18.7,
-    y: 9.2,
-    z: -12.2,
+    x: 38,
+    y: 12.5,
+    z: -26,
     speed: 0.36,
     phase: 1.4,
     blobs: [
@@ -40,9 +40,9 @@ const CLOUDS: CloudSpec[] = [
     ],
   },
   {
-    x: 17.9,
-    y: 10,
-    z: 16.1,
+    x: 34,
+    y: 13.5,
+    z: 32,
     speed: 0.26,
     phase: 2.6,
     blobs: [
@@ -54,9 +54,9 @@ const CLOUDS: CloudSpec[] = [
     ],
   },
   {
-    x: 0.8,
-    y: 9.6,
-    z: 24.1,
+    x: 2,
+    y: 12.5,
+    z: 48,
     speed: 0.46,
     phase: 3.7,
     blobs: [
@@ -77,7 +77,7 @@ export default function Clouds() {
       const group = groupRefs.current[index]
       if (!group) return
       group.position.x += cloud.speed * Math.min(delta, 0.1)
-      if (group.position.x > 33) group.position.x = -33
+      if (group.position.x > 72) group.position.x = -72
       group.position.y = cloud.y + Math.sin(elapsed * 0.22 + cloud.phase) * 0.34
     })
   })

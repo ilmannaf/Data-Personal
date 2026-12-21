@@ -1,6 +1,6 @@
 import { useLayoutEffect, useMemo, useRef, type ReactNode } from 'react'
 import * as THREE from 'three'
-import { bushes, flowers, grassTufts, GROUND_Y, rocks, trees } from '../../game/layout'
+import { bushes, flowers, grassTufts, GROUND_Y, rocks, terrainHeightAt, trees } from '../../game/layout'
 
 type Spec = { matrix: THREE.Matrix4; color: THREE.Color }
 
@@ -78,9 +78,10 @@ export default function Foliage() {
     trees.forEach((tree, index) => {
       const trunkColor = TRUNK_COLORS[tree.tone % TRUNK_COLORS.length]
       const sway = index * 0.7
+      const ground = GROUND_Y + terrainHeightAt(tree.x, tree.z)
       trunks.push(
         makeSpec(
-          [tree.x, GROUND_Y + 0.44 * tree.scale, tree.z],
+          [tree.x, ground + 0.44 * tree.scale, tree.z],
           [0, sway, tree.lean],
           [tree.scale * 0.92, tree.scale, tree.scale * 0.92],
           trunkColor,
@@ -92,7 +93,7 @@ export default function Foliage() {
         const topColor = ROUND_COLORS[(tree.tone + index + 2) % ROUND_COLORS.length]
         roundCanopies.push(
           makeSpec(
-            [tree.x, GROUND_Y + 1.42 * tree.scale, tree.z],
+            [tree.x, ground + 1.42 * tree.scale, tree.z],
             [0, sway * 0.6, tree.lean],
             [tree.scale * 1.04, tree.scale * 0.96, tree.scale * 1.02],
             color,
@@ -100,7 +101,7 @@ export default function Foliage() {
         )
         roundTops.push(
           makeSpec(
-            [tree.x + 0.24 * tree.scale, GROUND_Y + 2.04 * tree.scale, tree.z - 0.12 * tree.scale],
+            [tree.x + 0.24 * tree.scale, ground + 2.04 * tree.scale, tree.z - 0.12 * tree.scale],
             [0, sway, tree.lean],
             [tree.scale * 0.68, tree.scale * 0.66, tree.scale * 0.68],
             topColor,
@@ -112,7 +113,7 @@ export default function Foliage() {
         const topColor = PINE_COLORS[(tree.tone + 2) % PINE_COLORS.length]
         pineBottoms.push(
           makeSpec(
-            [tree.x, GROUND_Y + 1.25 * tree.scale, tree.z],
+            [tree.x, ground + 1.25 * tree.scale, tree.z],
             [0, sway, tree.lean],
             tree.scale,
             color,
@@ -120,7 +121,7 @@ export default function Foliage() {
         )
         pineMiddles.push(
           makeSpec(
-            [tree.x, GROUND_Y + 1.93 * tree.scale, tree.z],
+            [tree.x, ground + 1.93 * tree.scale, tree.z],
             [0, sway + 0.5, tree.lean],
             [tree.scale * 0.92, tree.scale, tree.scale * 0.92],
             midColor,
@@ -128,7 +129,7 @@ export default function Foliage() {
         )
         pineTops.push(
           makeSpec(
-            [tree.x, GROUND_Y + 2.5 * tree.scale, tree.z],
+            [tree.x, ground + 2.5 * tree.scale, tree.z],
             [0, sway + 1, tree.lean],
             [tree.scale * 0.86, tree.scale, tree.scale * 0.86],
             topColor,
@@ -139,7 +140,7 @@ export default function Foliage() {
 
     const bushSpecs = bushes.map((bush, index) =>
       makeSpec(
-        [bush.x, GROUND_Y + 0.28 * bush.scale, bush.z],
+        [bush.x, GROUND_Y + terrainHeightAt(bush.x, bush.z) + 0.28 * bush.scale, bush.z],
         [0, bush.rotation, 0],
         [bush.scale * 1.16, bush.scale * 0.86, bush.scale * 1.12],
         BUSH_COLORS[(bush.tone + index) % BUSH_COLORS.length],
@@ -148,7 +149,7 @@ export default function Foliage() {
 
     const flowerSpecs = flowers.map((flower, index) =>
       makeSpec(
-        [flower.x, GROUND_Y + 0.18 * flower.scale, flower.z],
+        [flower.x, GROUND_Y + terrainHeightAt(flower.x, flower.z) + 0.18 * flower.scale, flower.z],
         [0, flower.x * 2.1, 0],
         flower.scale * 1.25,
         FLOWER_COLORS[(flower.tone + index) % FLOWER_COLORS.length],
@@ -157,7 +158,7 @@ export default function Foliage() {
 
     const grassSpecs = grassTufts.map((tuft) =>
       makeSpec(
-        [tuft.x, GROUND_Y + 0.16 * tuft.scale, tuft.z],
+        [tuft.x, GROUND_Y + terrainHeightAt(tuft.x, tuft.z) + 0.16 * tuft.scale, tuft.z],
         [0, tuft.x * 3.3, 0],
         [tuft.scale, tuft.scale, tuft.scale],
         GRASS_COLORS[tuft.tone % GRASS_COLORS.length],

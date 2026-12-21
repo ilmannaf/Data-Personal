@@ -1,7 +1,6 @@
 import { Canvas, useFrame } from '@react-three/fiber'
 import { useCallback, useEffect, useRef, useState, type RefObject } from 'react'
 import * as THREE from 'three'
-import { SPAWN } from '../game/layout'
 import type { PlayerInput, PlayerState, StationId } from '../game/world'
 import Buildings from './scene/Buildings'
 import CameraController from './scene/CameraController'
@@ -39,26 +38,26 @@ function useCompactWorld() {
 }
 
 function Lighting({ compact }: { compact: boolean }) {
-  const shadowSize = compact ? 512 : 1024
+  const shadowSize = compact ? 1024 : 2048
   return (
     <>
       <hemisphereLight args={['#f2fbf3', '#b08a63', 0.85]} />
       <ambientLight intensity={0.28} color="#fff3dd" />
       <directionalLight
-        position={[-13, 24, 11]}
+        position={[-34, 54, 28]}
         intensity={2.35}
         color="#fff1d4"
         castShadow
         shadow-mapSize-width={shadowSize}
         shadow-mapSize-height={shadowSize}
-        shadow-camera-left={-21}
-        shadow-camera-right={21}
-        shadow-camera-top={21}
-        shadow-camera-bottom={-21}
-        shadow-camera-near={4}
-        shadow-camera-far={70}
+        shadow-camera-left={-64}
+        shadow-camera-right={64}
+        shadow-camera-top={64}
+        shadow-camera-bottom={-64}
+        shadow-camera-near={8}
+        shadow-camera-far={180}
         shadow-bias={-0.0005}
-        shadow-normalBias={0.03}
+        shadow-normalBias={0.035}
       />
     </>
   )
@@ -103,6 +102,7 @@ function WorldScene({
   return (
     <>
       <color attach="background" args={['#b7e6dd']} />
+      <fog attach="fog" args={['#b7e6dd', 74, 172]} />
       <Lighting compact={compact} />
       <Island />
       <Water />
@@ -152,9 +152,8 @@ export default function World(props: WorldProps) {
     <div className="world-stage">
       <Canvas
         shadows
-        orthographic
         dpr={compact ? [1, 1.25] : [1, 1.6]}
-        camera={{ position: [SPAWN.x + 17, 23, SPAWN.z + 18], zoom: 25, near: 1, far: 240 }}
+        camera={{ position: [8, 7.4, 8], fov: 46, near: 0.4, far: 420 }}
         gl={{ antialias: true, alpha: false, powerPreference: 'high-performance', stencil: false }}
         onCreated={({ gl }) => {
           gl.toneMapping = THREE.NeutralToneMapping

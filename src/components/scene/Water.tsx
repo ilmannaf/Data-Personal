@@ -44,33 +44,33 @@ const fragmentShader = `
     float angle = atan(p.y, p.x);
     float noise = valueNoise(p * 0.32 + vec2(uTime * 0.06, -uTime * 0.045));
 
-    vec3 color = mix(uShallow, uMid, smoothstep(10.0, 27.0, r));
-    color = mix(color, uDeep, smoothstep(25.0, 56.0, r));
-    color = mix(color, uSky, smoothstep(50.0, 98.0, r));
+    vec3 color = mix(uShallow, uMid, smoothstep(30.0, 86.0, r));
+    color = mix(color, uDeep, smoothstep(80.0, 165.0, r));
+    color = mix(color, uSky, smoothstep(155.0, 300.0, r));
 
     float wave =
       sin(p.x * 0.62 + uTime * 0.72) * 0.5 +
       sin(p.y * 0.78 - uTime * 0.55 + p.x * 0.14) * 0.35 +
       (noise - 0.5) * 0.9;
-    color += vec3(0.03, 0.055, 0.05) * (wave - 0.15) * (1.0 - smoothstep(45.0, 85.0, r));
+    color += vec3(0.03, 0.055, 0.05) * (wave - 0.15) * (1.0 - smoothstep(120.0, 220.0, r));
 
     float glintField =
       sin(p.x * 2.7 + p.y * 1.2 - uTime * 1.05) *
       sin(p.y * 2.35 - p.x * 0.7 + uTime * 0.8) * 0.5 + 0.5;
     float glintMask = valueNoise(p * 0.42 + vec2(uTime * 0.09, -uTime * 0.06));
     float glint = smoothstep(0.9, 0.995, glintField) * smoothstep(0.48, 0.82, glintMask);
-    glint *= smoothstep(13.3, 17.0, r) * (1.0 - smoothstep(40.0, 68.0, r));
+    glint *= smoothstep(40.5, 47.0, r) * (1.0 - smoothstep(115.0, 190.0, r));
     color += uHighlight * glint * 0.16;
 
     float edgeNoise = valueNoise(vec2(angle * 3.2, uTime * 0.2));
-    float shore = 12.96 + edgeNoise * 0.22 + sin(angle * 13.0 + uTime * 0.55) * 0.055;
+    float shore = 41.9 + edgeNoise * 0.3 + sin(angle * 38.0 + uTime * 0.55) * 0.08;
     float foam = smoothstep(0.25, 0.0, abs(r - shore));
     float ripple = valueNoise(vec2(angle * 9.0, uTime * 0.35 + r * 0.8));
     float foam2 =
       smoothstep(
         0.12,
         0.0,
-        abs(r - (13.78 + edgeNoise * 0.5 + sin(uTime * 0.4 + angle * 3.0) * 0.24))
+        abs(r - (42.75 + edgeNoise * 0.6 + sin(uTime * 0.4 + angle * 9.0) * 0.3))
       ) *
       (0.45 + ripple * 0.4);
     color = mix(color, uFoam, clamp(foam * 0.8 + foam2 * 0.55, 0.0, 0.86));
@@ -102,7 +102,7 @@ export default function Water() {
 
   return (
     <mesh rotation-x={-Math.PI / 2} position-y={WATER_Y}>
-      <planeGeometry args={[220, 220, 1, 1]} />
+      <planeGeometry args={[560, 560, 1, 1]} />
       <shaderMaterial
         ref={materialRef}
         uniforms={uniforms}

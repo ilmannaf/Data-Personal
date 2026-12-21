@@ -1,5 +1,21 @@
 import { describe, expect, it } from 'vitest'
-import { distanceToPaths, obstacles, paths, rocks, SPAWN, treeColliders, trees, WALK_RADIUS } from './layout'
+import {
+  BEACH_RADIUS,
+  bridges,
+  constrainToWalkable,
+  distanceToPaths,
+  GRASS_RADIUS,
+  GROUND_Y,
+  isWalkable,
+  obstacles,
+  paths,
+  rocks,
+  SPAWN,
+  surfaceHeightAt,
+  treeColliders,
+  trees,
+  WALK_RADIUS,
+} from './layout'
 import { stations } from './stations'
 import { cameraRelativeDirection, findNearbyStation, movePlayer, PLAYER_RADIUS, PLAYER_SPEED } from './world'
 
@@ -28,13 +44,20 @@ describe('portfolio stations', () => {
     const closest = stations.find((station) => station.id === 'about')!
     const inside = { x: closest.position.x + 1, z: closest.position.z }
     expect(findNearbyStation(inside)?.id).toBe('about')
-    expect(findNearbyStation({ x: 11.2, z: -11.2 })).toBeUndefined()
+    expect(findNearbyStation({ x: 33.2, z: 33.2 })).toBeUndefined()
+  })
+
+  it('spreads the landmarks across the expanded island', () => {
+    const outermost = Math.max(...stations.map((station) => Math.hypot(station.position.x, station.position.z)))
+    expect(outermost).toBeGreaterThan(18)
+    expect(outermost).toBeLessThan(WALK_RADIUS)
   })
 })
 
 describe('island layout', () => {
   it('connects every non-home station to a path from the plaza', () => {
-    expect(paths).toHaveLength(6)
+    expect(paths.filter((path) => !path.id.startsWith('ring-'))).toHaveLength(6)
+    expect(paths.length).toBeGreaterThan(6)
     for (const station of stations.filter((item) => item.id !== 'home')) {
       const path = paths.find((item) => item.id === station.id)!
       const end = path.points[path.points.length - 1]
@@ -44,10 +67,10 @@ describe('island layout', () => {
   })
 
   it('keeps landmark trees clear of buildings and trails', () => {
-    expect(trees.length).toBeGreaterThan(35)
-    expect(treeColliders.length).toBeGreaterThan(4)
+    expect(trees.length).toBeGreaterThan(60)
+    expect(treeColliders.length).toBeGreaterThan(20)
     for (const tree of trees) {
-      expect(Math.hypot(tree.x, tree.z)).toBeLessThanOrEqual(13.3)
+      expect(Math.hypot(tree.x, tree.z)).toBeLessThanOrEqual(GRASS_RADIUS + 1e-6)
       expect(distanceToStations(tree.x, tree.z)).toBeGreaterThan(2.8)
     }
     for (const collider of treeColliders) {
@@ -56,12 +79,26 @@ describe('island layout', () => {
     }
   })
 
-  it('keeps shoreline rocks in the water or on the beach', () => {
+  it('scatters rocks across the inland hills and shoreline', () => {
     expect(rocks.length).toBeGreaterThan(20)
     for (const rock of rocks) {
       const radius = Math.hypot(rock.x, rock.z)
-      expect(radius).toBeGreaterThan(11.8)
-      expect(radius).toBeLessThan(16)
+      expect(radius).toBeGreaterThan(GRASS_RADIUS - 11)
+      expect(radius).toBeLessThan(BEACH_RADIUS + 4)
+    }
+  })
+
+  it('keeps the walkable area bounded by the expanded island', () => {
+    const clamped = constrainToWalkable({ x: 0, z: 100 })
+    expect(isWalkable(clamped.x, clamped.z)).toBe(true)
+    expect(Math.hypot(clamped.x, clamped.z)).toBeLessThanOrEqual(WALK_RADIUS + 1e-6)
+  })
+
+  it('raises rolling terrain but keeps station pads flat', () => {
+    const hillHeight = surfaceHeightAt(24, 18)
+    expect(hillHeight).toBeGreaterThan(GROUND_Y + 0.4)
+    for (const station of stations) {
+      expect(surfaceHeightAt(station.position.x, station.position.z)).toBeCloseTo(GROUND_Y, 5)
     }
   })
 })
@@ -72,11 +109,19 @@ describe('player movement', () => {
     expect(moved.x).toBeCloseTo(moved.z)
     expect(Math.hypot(moved.x, moved.z)).toBeCloseTo(PLAYER_SPEED * 0.02)
 
+    const bridgeAngles = bridges.map((bridge) =>
+      Math.atan2(bridge.to.z - bridge.from.z, bridge.to.x - bridge.from.x),
+    )
     let direction = { x: 1, z: 0 }
     const start = SPAWN
     const remaining = WALK_RADIUS - Math.hypot(start.x, start.z)
     for (let index = 0; index < 96; index += 1) {
       const angle = (index / 96) * Math.PI * 2
+      const nearBridge = bridgeAngles.some(
+        (bridgeAngle) =>
+          Math.abs(Math.atan2(Math.sin(angle - bridgeAngle), Math.cos(angle - bridgeAngle))) < 0.3,
+      )
+      if (nearBridge) continue
       const candidate = { x: Math.cos(angle), z: Math.sin(angle) }
       const clear = obstacles.every((obstacle) => {
         const offsetX = obstacle.x - start.x
@@ -91,11 +136,25 @@ describe('player movement', () => {
       }
     }
     let edge = { x: start.x, z: start.z }
-    for (let step = 0; step < 200; step += 1) {
+    for (let step = 0; step < 300; step += 1) {
       edge = movePlayer(edge, direction, 0.02)
     }
     expect(Math.hypot(edge.x, edge.z)).toBeLessThanOrEqual(WALK_RADIUS + 1e-6)
     expect(Math.hypot(edge.x, edge.z)).toBeCloseTo(WALK_RADIUS, 1)
+  })
+
+  it('lets the player cross a bridge onto a secondary islet', () => {
+    const bridge = bridges[0]
+    const dx = bridge.to.x - bridge.from.x
+    const dz = bridge.to.z - bridge.from.z
+    const length = Math.hypot(dx, dz)
+    let position = { x: bridge.from.x * 0.98, z: bridge.from.z * 0.98 }
+    for (let step = 0; step < 400; step += 1) {
+      position = movePlayer(position, { x: dx / length, z: dz / length }, 0.02)
+    }
+    expect(isWalkable(position.x, position.z)).toBe(true)
+    expect(Math.hypot(position.x, position.z)).toBeGreaterThan(WALK_RADIUS + 5)
+    expect(surfaceHeightAt(position.x, position.z)).toBeCloseTo(GROUND_Y, 1)
   })
 
   it('does not move through landmark collision circles', () => {
