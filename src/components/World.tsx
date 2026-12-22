@@ -12,6 +12,7 @@ import Player from './scene/Player'
 import Water from './scene/Water'
 
 export type WorldProps = {
+  active?: boolean
   inputRef: RefObject<PlayerInput>
   playerStateRef: RefObject<PlayerState>
   focusId: StationId | null
@@ -152,6 +153,7 @@ export default function World(props: WorldProps) {
     <div className="world-stage">
       <Canvas
         shadows
+        frameloop={props.active === false ? 'never' : 'always'}
         dpr={compact ? [1, 1.25] : [1, 1.6]}
         camera={{ position: [8, 7.4, 8], fov: 46, near: 0.4, far: 420 }}
         gl={{ antialias: true, alpha: false, powerPreference: 'high-performance', stencil: false }}

@@ -16,9 +16,21 @@ class IslandAudio {
   private pluckTimer: number | null = null
   private lastStep = 0
   private enabled = false
+  private background = false
 
   get isEnabled() {
     return this.enabled
+  }
+
+  setBackground(background: boolean) {
+    if (this.background === background) return
+    this.background = background
+    if (!this.context || !this.master) return
+    const now = this.context.currentTime
+    this.master.gain.cancelScheduledValues(now)
+    this.master.gain.setTargetAtTime(this.enabled && !background ? 0.55 : 0, now, 0.25)
+    if (this.enabled && !background) this.startPlucks()
+    else this.stopPlucks()
   }
 
   async setEnabled(next: boolean) {
@@ -33,9 +45,11 @@ class IslandAudio {
       }
       const now = this.context.currentTime
       this.master.gain.cancelScheduledValues(now)
-      this.master.gain.setTargetAtTime(0.55, now, 0.35)
-      this.startPlucks()
-      this.pluck(PLUCK_NOTES[2], 0.03)
+      this.master.gain.setTargetAtTime(this.background ? 0 : 0.55, now, 0.35)
+      if (!this.background) {
+        this.startPlucks()
+        this.pluck(PLUCK_NOTES[2], 0.03)
+      }
     } else {
       this.enabled = false
       this.stopPlucks()
@@ -96,6 +110,7 @@ class IslandAudio {
     this.master = null
     this.noiseBuffer = null
     this.enabled = false
+    this.background = false
   }
 
   private ensure() {

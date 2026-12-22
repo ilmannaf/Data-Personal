@@ -46,11 +46,39 @@ Buildings and their floating labels are clickable. Movement is bounded to the is
 
 Do not publish the project until placeholder copy has been reviewed and replaced where appropriate. No employers, project outcomes, certificates, dates, or social links have been fabricated.
 
+## About page
+
+The editorial About page lives at `/about`. Open it from the world’s **Explore → About** entry or visit `/about` directly. Returning to the world keeps the island mounted and pauses its render loop while About is open.
+
+- Copy lives in `src/data/about.ts`: profile details, story, interests, journey chapters, gallery metadata, closing note, and placeholders. Edit this file to change the page content.
+- All images are labelled placeholder SVGs in `public/images/about/`. Replace them with original photographs, update the `src`, `alt`, `label`, and `caption` values in `src/data/about.ts`, and keep descriptive alt text.
+- The signature is intentionally not fabricated. Add `public/images/about/signature.png`, then set `signature.available` to `true` in `src/data/about.ts`. The dark closing panel inverts the signature automatically. Until then, the page shows a clearly marked placeholder.
+- Keep only verifiable education, organisation, freelance, or achievement details. Unknown items remain elegant “To be added” placeholders.
+- Layout and responsive styles are in `src/about/about.css`; the page is composed from the components in `src/about/`.
+- `vercel.json` rewrites all paths to `/` so `/about` works on a direct load or refresh. Other static hosts need the same single-page-app fallback to `index.html`.
+
 ## Project structure
 
 ```text
 src/
-  App.tsx                    Overlay UI, panels, menu, loading, sound, fullscreen, mobile controls
+  App.tsx                    World overlay UI, panels, menu, loading, sound, fullscreen, mobile controls
+  Root.tsx                   World/About route shell, transitions, titles, and preserved world layer
+  about/
+    AboutPage.tsx            About page composition, scroll root, focus and scroll locking
+    AboutNavigation.tsx      Sticky navigation, mobile index overlay, custom section scrolling
+    AboutHero.tsx            Opening profile spread
+    PersonalStory.tsx        Story copy and editorial media
+    InterestsSection.tsx     Interest rows and desktop hover previews
+    JourneyTimeline.tsx      Sticky timeline and journey chapters
+    PhotoGallery.tsx         Responsive gallery and lightbox trigger
+    PhotoLightbox.tsx        Modal viewer, keyboard navigation and focus trap
+    ClosingSection.tsx       Closing note, signature card and return actions
+    SignatureMark.tsx        Signature image or labelled placeholder
+    RevealLine.tsx           Masked line heading reveal
+    useRevealOnVisible.ts    Visibility hook for reliable heading reveals
+    scrollContext.ts         About scroll container context
+    about.css                About page visual system and responsive rules
+  lib/router.ts              History routing helpers for `/` and `/about`
   components/
     World.tsx                Canvas, lighting, scene composition, label overlay
     LoadingScreen.tsx        Animated loading progress screen
@@ -66,6 +94,7 @@ src/
       StationLabels.tsx      DOM labels and per-frame projection
       materials.ts           Shared material palette
   data/projects.ts           Editable project showcase cards
+  data/about.ts              Editable About page content and placeholder image metadata
   game/
     stations.ts              Station copy, facts, ranges, colors
     layout.ts                Deterministic island layout and colliders

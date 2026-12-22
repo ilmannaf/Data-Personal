@@ -53,6 +53,21 @@ const World = lazy(() => import('./components/World'))
 
 const INITIAL_NEARBY = findNearbyStation(SPAWN)?.id
 const MOVEMENT_KEYS = new Set(['w', 'a', 's', 'd', 'arrowup', 'arrowdown', 'arrowleft', 'arrowright'])
+const KEY_BY_CODE: Record<string, string> = {
+  KeyW: 'w',
+  KeyA: 'a',
+  KeyS: 's',
+  KeyD: 'd',
+  KeyE: 'e',
+  ArrowUp: 'arrowup',
+  ArrowDown: 'arrowdown',
+  ArrowLeft: 'arrowleft',
+  ArrowRight: 'arrowright',
+}
+
+function keyFromEvent(event: KeyboardEvent) {
+  return KEY_BY_CODE[event.code] ?? event.key.toLowerCase()
+}
 const CHANNEL_ICONS: Record<string, LucideIcon> = {
   Email: Mail,
   GitHub: Github,
@@ -447,7 +462,12 @@ function Navigation({
   )
 }
 
-export default function App() {
+type AppProps = {
+  active?: boolean
+  onOpenAbout?: () => void
+}
+
+export default function App({ active = true, onOpenAbout }: AppProps) {
   const inputRef = useRef<PlayerInput>({ keys: new Set(), joystick: { x: 0, z: 0 } })
   const playerStateRef = useRef<PlayerState>({
     current: { x: SPAWN.x, z: SPAWN.z },
@@ -521,13 +541,37 @@ export default function App() {
     if (id && id !== previous) islandAudio.play('near')
   }, [])
 
-  const selectStation = useCallback((id: StationId) => {
-    islandAudio.play('open')
+  const selectStation = useCallback(
+    (id: StationId) => {
+      if (id === 'about' && onOpenAbout) {
+        islandAudio.play('open')
+        inputRef.current.keys.clear()
+        inputRef.current.joystick = { x: 0, z: 0 }
+        setSelectedId(null)
+        setMenuOpen(false)
+        onOpenAbout()
+        return
+      }
+      islandAudio.play('open')
+      inputRef.current.keys.clear()
+      inputRef.current.joystick = { x: 0, z: 0 }
+      setSelectedId(id)
+      setMenuOpen(false)
+    },
+    [onOpenAbout],
+  )
+
+  useEffect(() => {
+    if (active) return
     inputRef.current.keys.clear()
     inputRef.current.joystick = { x: 0, z: 0 }
-    setSelectedId(id)
+    setSelectedId(null)
     setMenuOpen(false)
-  }, [])
+  }, [active])
+
+  useEffect(() => {
+    islandAudio.setBackground(!active)
+  }, [active])
 
   const closePanel = useCallback(() => {
     islandAudio.play('close')
@@ -552,13 +596,20 @@ export default function App() {
 
   useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
+      if (!active) return
       if (event.ctrlKey || event.metaKey || event.altKey) return
       const target = event.target as HTMLElement | null
-      if (target && ['INPUT', 'TEXTAREA', 'SELECT'].includes(target.tagName)) return
-      const key = event.key.toLowerCase()
+      if (
+        target &&
+        (['INPUT', 'TEXTAREA', 'SELECT'].includes(target.tagName) || target.isContentEditable)
+      ) {
+        return
+      }
+      const key = keyFromEvent(event)
       if (MOVEMENT_KEYS.has(key)) {
-        if (selectedId) return
         event.preventDefault()
+        if (selectedId) closePanel()
+        if (menuOpen) setMenuOpen(false)
         inputRef.current.keys.add(key)
         return
       }
@@ -576,7 +627,7 @@ export default function App() {
       }
     }
     const handleKeyUp = (event: KeyboardEvent) => {
-      inputRef.current.keys.delete(event.key.toLowerCase())
+      inputRef.current.keys.delete(keyFromEvent(event))
     }
     window.addEventListener('keydown', handleKeyDown)
     window.addEventListener('keyup', handleKeyUp)
@@ -584,7 +635,7 @@ export default function App() {
       window.removeEventListener('keydown', handleKeyDown)
       window.removeEventListener('keyup', handleKeyUp)
     }
-  }, [selectedId, nearbyId, selectStation, closePanel])
+  }, [active, selectedId, nearbyId, menuOpen, selectStation, closePanel])
 
   const fallback = <WebGLFallback />
   const loadingReady = worldReady || webglAvailable === false
@@ -599,6 +650,7 @@ export default function App() {
             <WorldErrorBoundary fallback={fallback} onError={handleWorldError}>
               <Suspense fallback={fallback}>
                 <World
+                  active={active}
                   inputRef={inputRef}
                   playerStateRef={playerStateRef}
                   focusId={selectedId}

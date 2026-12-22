@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="1300" viewBox="0 0 900 1300" role="img" aria-label="Journey 01 — placeholder artwork, replace with an original photograph">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b1411"/>
+      <stop offset="1" stop-color="#1b332b"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.78" cy="0.18" r="0.75">
+      <stop offset="0" stop-color="#9ccfc0" stop-opacity="0.34"/>
+      <stop offset="1" stop-color="#9ccfc0" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="dots" width="41" height="41" patternUnits="userSpaceOnUse">
+      <circle cx="11" cy="11" r="3.78" fill="#ece7da" opacity="0.26"/>
+    </pattern>
+    <filter id="blur"><feGaussianBlur stdDeviation="68"/></filter>
+    <filter id="grain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.86" numOctaves="3" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+    </filter>
+  </defs>
+  <rect width="900" height="1300" fill="url(#bg)"/>
+  <rect width="900" height="1300" fill="url(#glow)"/>
+  <circle cx="180" cy="260" r="234" fill="#2f655b" opacity="0.34" filter="url(#blur)"/>
+  <g>
+        <rect x="72" y="260" width="99" height="754" fill="#9ccfc0"/>
+        <rect x="198" y="416" width="126.00000000000001" height="598" fill="#e05a36" opacity="0.92"/>
+        <rect x="351" y="156" width="72" height="858" fill="#2f655b" opacity="0.84"/>
+        <circle cx="684" cy="442.00000000000006" r="180" fill="#ece7da" opacity="0.92"/>
+        <g transform="translate(684 884.0000000000001)" stroke="#e05a36" stroke-width="25.2" stroke-linecap="round">
+          <path d="M -126.00000000000001 0 H 126.00000000000001"/>
+          <path d="M 0 -126.00000000000001 V 126.00000000000001"/>
+          <path d="M -90 -90 L 90 90"/>
+          <path d="M -90 90 L 90 -90"/>
+        </g></g>
+  <rect width="900" height="1300" filter="url(#grain)" opacity="0.2" style="mix-blend-mode:overlay"/>
+  <rect x="25" y="25" width="850" height="1250" fill="none" stroke="rgba(236,231,218,0.24)" stroke-width="1.5"/>
+  <g stroke="#ece7da" stroke-width="2" opacity="0.72">
+    <path d="M 50 82 V 50 H 82"/>
+    <path d="M 818 50 H 850 V 82"/>
+    <path d="M 850 1218 V 1250 H 818"/>
+    <path d="M 82 1250 H 50 V 1218"/>
+  </g>
+  <g font-family="Arial, Helvetica, sans-serif" fill="#ece7da">
+    <text x="66" y="82" font-size="16" letter-spacing="2.56" font-weight="700">ILMAN — VISUAL ARCHIVE</text>
+    <text x="834" y="82" font-size="16" letter-spacing="2.56" text-anchor="end" opacity="0.8">FRAME 04</text>
+  </g>
+  <text x="62" y="1216.4" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-size="104" fill="#ece7da">on the way.</text>
+  <g font-family="Arial, Helvetica, sans-serif" fill="rgba(236,231,218,0.56)">
+    <text x="834" y="1230" font-size="16" letter-spacing="2.08" text-anchor="end">JOURNEY 01</text>
+    <text x="834" y="1247.6" font-size="14.08" letter-spacing="2.08" text-anchor="end">PLACEHOLDER · REPLACE WITH ORIGINAL PHOTO</text>
+  </g>
+</svg>

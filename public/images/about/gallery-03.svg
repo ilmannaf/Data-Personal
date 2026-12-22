@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1000" viewBox="0 0 1000 1000" role="img" aria-label="Gallery 03 — placeholder artwork, replace with an original photograph">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#dd5b36"/>
+      <stop offset="1" stop-color="#a9391d"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.78" cy="0.18" r="0.75">
+      <stop offset="0" stop-color="#f5f0e3" stop-opacity="0.34"/>
+      <stop offset="1" stop-color="#f5f0e3" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="dots" width="45" height="45" patternUnits="userSpaceOnUse">
+      <circle cx="12" cy="12" r="4.2" fill="#f5f0e3" opacity="0.26"/>
+    </pattern>
+    <filter id="blur"><feGaussianBlur stdDeviation="75"/></filter>
+    <filter id="grain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.86" numOctaves="3" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+    </filter>
+  </defs>
+  <rect width="1000" height="1000" fill="url(#bg)"/>
+  <rect width="1000" height="1000" fill="url(#glow)"/>
+  <circle cx="200" cy="200" r="260" fill="#f2b596" opacity="0.34" filter="url(#blur)"/>
+  <g>
+        <rect x="0" y="0" width="1000" height="1000" fill="url(#dots)"/>
+        <path d="M -50 720 C 250 200, 580 920, 1020 300" fill="none" stroke="#101b17" stroke-width="90" stroke-linecap="round"/>
+        <path d="M -50 820 C 300 340, 620 980, 1040 420" fill="none" stroke="#f5f0e3" stroke-width="24" stroke-dasharray="20 30"/>
+        <circle cx="300" cy="340" r="170" fill="#f2b596" opacity="0.9"/>
+        <rect x="720" y="580" width="160" height="22" fill="#f5f0e3" opacity="0.8"/></g>
+  <rect width="1000" height="1000" filter="url(#grain)" opacity="0.2" style="mix-blend-mode:overlay"/>
+  <rect x="27.5" y="27.5" width="945" height="945" fill="none" stroke="rgba(245,240,227,0.34)" stroke-width="1.5"/>
+  <g stroke="#f5f0e3" stroke-width="2" opacity="0.72">
+    <path d="M 55 90 V 55 H 90"/>
+    <path d="M 910 55 H 945 V 90"/>
+    <path d="M 945 910 V 945 H 910"/>
+    <path d="M 90 945 H 55 V 910"/>
+  </g>
+  <g font-family="Arial, Helvetica, sans-serif" fill="#f5f0e3">
+    <text x="71" y="89" font-size="18" letter-spacing="2.88" font-weight="700">ILMAN — VISUAL ARCHIVE</text>
+    <text x="929" y="89" font-size="18" letter-spacing="2.88" text-anchor="end" opacity="0.8">G / 03</text>
+  </g>
+  <text x="67" y="907.2" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-size="115" fill="#f5f0e3">after hours.</text>
+  <g font-family="Arial, Helvetica, sans-serif" fill="rgba(245,240,227,0.72)">
+    <text x="929" y="922.5" font-size="18" letter-spacing="2.34" text-anchor="end">GALLERY 03</text>
+    <text x="929" y="942.3" font-size="15.84" letter-spacing="2.34" text-anchor="end">PLACEHOLDER · REPLACE WITH ORIGINAL PHOTO</text>
+  </g>
+</svg>
